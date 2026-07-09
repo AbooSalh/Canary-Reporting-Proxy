@@ -1,4 +1,4 @@
-# Canary Gatekeeper
+# Canary reporting proxy
 
 A reverse proxy that safely rolls out a new backend version by sending it a small slice of live traffic, watching its error rate in real time, and automatically reverting to the stable version if it gets worse — no human in the loop.
 
@@ -62,17 +62,9 @@ Agree on the interface between the two halves *before* writing code — that's w
 - Re-promote canary once it's healthy again, not just one-way revert
 - Small dashboard instead of raw JSON for `/status`
 
-## After completion
 
-1. Self-review on a clean clone — does it run first try, following this README?
-2. Clean commit history, final PR with real review comments from both of you
-3. Rehearse the demo sequence 2-3 times, keep it to 2-3 minutes
-4. Present: demo first, then explain; be ready to name what you'd add with more time
-5. Ask directly for feedback on what was missing — that's what calibrates the next task
 
-## Stack
 
-Go (preferred — `net/http/httputil.ReverseProxy` makes the proxy nearly free, goroutines + a ticker map cleanly onto proxy vs decision engine) or Node.js (fine if your teammate is more comfortable there — `http-proxy` or raw `http`, single-threaded event loop simplifies shared-state updates for error tracking).
 
 ## What this demonstrates
 
