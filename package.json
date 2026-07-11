@@ -1,0 +1,21 @@
+{
+  "name": "canary-reporting-proxy",
+  "version": "1.0.0",
+  "description": "Reverse proxy that safely rolls out a new backend version by monitoring error rates and auto-reverting",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc && node dist/index.js",
+    "dev:stable": "tsc && node dist/stubs/stable.js",
+    "dev:canary": "tsc && node dist/stubs/canary.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
