@@ -3,12 +3,18 @@
   "version": "1.0.0",
   "description": "Reverse proxy that safely rolls out a new backend version by monitoring error rates and auto-reverting",
   "private": true,
+  "main": "index.js",
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "tsc && node dist/index.js",
     "dev:stable": "tsc && node dist/stubs/stable.js",
-    "dev:canary": "tsc && node dist/stubs/canary.js"
+    "dev:canary": "tsc && node dist/stubs/canary.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AbooSalh/Canary-Reporting-Proxy.git"
   },
   "dependencies": {
     "express": "^4.21.0"
