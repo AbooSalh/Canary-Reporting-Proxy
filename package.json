@@ -10,7 +10,7 @@
     "dev": "tsc && node dist/index.js",
     "dev:stable": "tsc && node dist/stubs/stable.js",
     "dev:canary": "tsc && node dist/stubs/canary.js",
-    "test": "node --test"
+    "test": "tsc && node --test dist/engine/engine.test.js"
   },
   "repository": {
     "type": "git",

@@ -2,13 +2,11 @@
  * Canary Reporting Proxy — entry point.
  *
  * Boots the two stub backends, the proxy server, and the /status endpoint.
- * Person A's proxy uses a mock decision engine until Person B's real
- * engine is ready.
  */
 
 import { createStableStub } from "./stubs/stable";
 import { createCanaryStub } from "./stubs/canary";
-import { MockDecisionEngine } from "./proxy/mock-engine";
+import { ErrorTrackerEngine } from "./engine/engine";
 import { Router } from "./proxy/router";
 import { ProxyServer } from "./proxy/server";
 import { statusHandler } from "./status/handler";
@@ -23,7 +21,6 @@ function main(): void {
   createStableStub(STABLE_PORT);
   createCanaryStub(CANARY_PORT);
 
-  // Shared configuration (Person B will use the same shape)
   const config: EngineConfig = {
     rollingWindowSize: 50,
     errorRateThreshold: 0.05,
@@ -31,8 +28,7 @@ function main(): void {
     canaryLabel: "canary",
   };
 
-  // Stand-in engine — swap for Person B's real implementation later
-  const engine = new MockDecisionEngine(config);
+  const engine = new ErrorTrackerEngine(config);
 
   // Router + forwarder + server
   const router = new Router(
